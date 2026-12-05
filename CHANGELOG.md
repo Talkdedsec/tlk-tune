@@ -6,6 +6,20 @@ All notable changes to this project are recorded here. The format follows
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-12-05
+
+### Security
+
+- rustls 0.23.46 and rustls-webpki 0.103.16.
+- url 2.5.9, which no longer overflows the stack on nested `blob:` URLs
+  (RUSTSEC-2026-0592).
+- rustix 1.1.6, which fixes the unsound extended-attribute calls
+  (RUSTSEC-2026-0486).
+
+### Fixed
+
+- Builds cleanly under clippy from Rust 1.100.
+
 ## [0.2.0] - 2026-09-17
 
 ### Added
@@ -104,6 +118,7 @@ First release.
   `tune`, and adds a right-click entry for audio files. `--uninstall` reverses
   all of it. Neither needs administrator rights.
 
-[Unreleased]: https://github.com/Talkdedsec/tlk-tune/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/Talkdedsec/tlk-tune/compare/v0.2.1...HEAD
+[0.2.1]: https://github.com/Talkdedsec/tlk-tune/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/Talkdedsec/tlk-tune/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/Talkdedsec/tlk-tune/releases/tag/v0.1.0
