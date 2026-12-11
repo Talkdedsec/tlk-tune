@@ -305,8 +305,8 @@ fn build_lyrics(
             let mut flat: Vec<String> = Vec::new();
             let mut active_start = 0usize;
             let mut active_count = 1usize;
-            for i in lo..=hi {
-                let wrapped = wrap_line(&app.lyrics.lines[i], elapsed, lyrics_w, i == active, cfg);
+            for (i, line) in app.lyrics.lines.iter().enumerate().take(hi + 1).skip(lo) {
+                let wrapped = wrap_line(line, elapsed, lyrics_w, i == active, cfg);
                 if i == active {
                     active_start = flat.len();
                     active_count = wrapped.len().max(1);

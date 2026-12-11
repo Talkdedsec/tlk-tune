@@ -905,10 +905,9 @@ pub fn build(app: &App, width: usize, player_height: i32) -> String {
             }
             y += 1;
 
-            for band in 0..eq::BANDS.len() {
+            for (band, &gain) in cfg.eq.iter().enumerate().take(eq::BANDS.len()) {
                 edge!(y);
                 let selected = band as i32 + 1 == app.settings_row;
-                let gain = cfg.eq[band];
                 at(
                     &mut frame,
                     y,

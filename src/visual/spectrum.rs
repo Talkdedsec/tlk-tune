@@ -139,8 +139,7 @@ impl Spectrum {
             let lo = ((EDGES[b] / bin_hz) as usize).clamp(1, usable - 1);
             let hi = ((EDGES[b + 1] / bin_hz) as usize).clamp(lo + 1, usable);
             let mut energy = 0.0f32;
-            for k in lo..hi {
-                let c = self.scratch_out[k];
+            for c in &self.scratch_out[lo..hi] {
                 energy += c.re * c.re + c.im * c.im;
             }
             energy /= (hi - lo) as f32;
